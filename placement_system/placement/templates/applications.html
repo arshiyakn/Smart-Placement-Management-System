@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Applications</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h3>Applications</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Student</th>
+<th>Job</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for a in apps %}
+<tr>
+
+<td>{{a.student.name}}</td>
+<td>{{a.job.title}}</td>
+<td>{{a.status}}</td>
+
+<td>
+<a href="/shortlist/{{a.id}}/" class="btn btn-warning">Shortlist</a>
+<a href="/schedule/{{a.id}}/" class="btn btn-info">Schedule</a>
+<a href="/result/{{a.id}}/" class="btn btn-success">Result</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

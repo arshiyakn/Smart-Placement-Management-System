@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jobs</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h3>Jobs</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Company</th>
+<th>Title</th>
+<th>CGPA</th>
+<th>Apply</th>
+</tr>
+
+{% for job in jobs %}
+<tr>
+<td>{{job.company.name}}</td>
+<td>{{job.title}}</td>
+<td>{{job.eligibility_cgpa}}</td>
+<td>
+<a href="/apply/{{job.id}}/" class="btn btn-primary">
+Apply
+</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Job</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h3>Add Job</h3>
+
+<form method="post">
+{% csrf_token %}
+
+<select name="company" class="form-control mb-2" required>
+<option value="">Select Company</option>
+
+{% for c in companies %}
+<option value="{{c.id}}">{{c.name}}</option>
+{% endfor %}
+
+</select>
+
+<input type="text" name="title" class="form-control mb-2" placeholder="Job Title">
+
+<textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
+
+<input type="text" name="cgpa" class="form-control mb-2" placeholder="Eligibility CGPA">
+
+<textarea name="skills" class="form-control mb-2" placeholder="Skills Required"></textarea>
+
+<input type="date" name="deadline" class="form-control mb-2">
+
+<button class="btn btn-success">Add Job</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
